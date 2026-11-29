@@ -184,6 +184,12 @@ async function startServer() {
     // Restrict unnecessary browser hardware capabilities
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
 
+    // Enforce HTTPS (HSTS) when served behind HTTPS reverse proxy
+    const forwardedProto = req.get('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase();
+    if (req.secure || forwardedProto === 'https') {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+
     next();
   });
 
@@ -371,7 +377,7 @@ async function startServer() {
     const origin = getSafeRequestOrigin(req);
     const sitemapLine = origin ? `\nSitemap: ${origin}/sitemap.xml\n` : '\n';
     res.send(
-      `User-agent: Mediapartners-Google\nAllow: /\n\nUser-agent: AdsBot-Google\nAllow: /\n\nUser-agent: AdsBot-Google-Mobile\nAllow: /\n\nUser-agent: Google-Display-Ads-Bot\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: *\nAllow: /\nDisallow: /api/\n${sitemapLine}`
+      `User-agent: Mediapartners-Google\nAllow: /\n\nUser-agent: AdsBot-Google\nAllow: /\n\nUser-agent: AdsBot-Google-Mobile\nAllow: /\n\nUser-agent: Google-Display-Ads-Bot\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /data/\n${sitemapLine}`
     );
   });
 
@@ -384,13 +390,28 @@ async function startServer() {
     res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n  <url>\n    <loc>${origin}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n    <image:image>\n      <image:loc>${origin}/app-icon.png</image:loc>\n      <image:title>Currency Counter - Cash Denomination Counter &amp; Financial Calculators</image:title>\n      <image:caption>Cash denomination tally counter, currency converter, and financial calculators for 47+ countries.</image:caption>\n    </image:image>\n  </url>\n  <url><loc>${origin}/about</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n  <url><loc>${origin}/privacy-policy</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n  <url><loc>${origin}/terms</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n</urlset>\n`);
   });
 
-  function renderInfoPage(title: string, bodyHtml: string): string {
+  function renderInfoPage(
+    req: Request,
+    pathName: string,
+    title: string,
+    description: string,
+    bodyHtml: string
+  ): string {
+    const origin = getSafeRequestOrigin(req) || 'https://currency-counter.ai.studio';
+    const canonicalUrl = `${origin}${pathName}`;
     return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title} | Currency Counter</title>
+  <meta name="description" content="${description}" />
+  <link rel="canonical" href="${canonicalUrl}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${title} | Currency Counter" />
+  <meta property="og:description" content="${description}" />
+  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:image" content="${origin}/app-icon.png" />
   <meta name="google-adsense-account" content="ca-pub-4754025584591104" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4754025584591104" crossorigin="anonymous"></script>
   <meta name="robots" content="index, follow" />
@@ -427,7 +448,13 @@ async function startServer() {
 
   app.get('/about', (req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'public, max-age=3600');
-    res.type('text/html; charset=utf-8').send(renderInfoPage('About', `
+    res.type('text/html; charset=utf-8').send(
+      renderInfoPage(
+        req,
+        '/about',
+        'About',
+        'Learn about Currency Counter: offline cash denomination tally counter, multi-currency converter, and FD, SIP, RD, and Loan EMI calculators for 47+ countries.',
+        `
       <h1>About Currency Counter</h1>
       <p>Currency Counter is a fast, offline-first cash denomination tally counter, multi-currency converter, and financial calculator utility supporting 47+ countries worldwide.</p>
       <h2>Key Features</h2>
@@ -437,29 +464,47 @@ async function startServer() {
         <li><strong>Financial Calculators:</strong> Built-in Fixed Deposit (FD), SIP, Recurring Deposit (RD), and Loan EMI calculators.</li>
         <li><strong>Offline Ready:</strong> Core counting and history features run directly in your browser without requiring an active internet connection.</li>
       </ul>
-    `));
+    `
+      )
+    );
   });
 
   app.get('/privacy-policy', (req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'public, max-age=3600');
-    res.type('text/html; charset=utf-8').send(renderInfoPage('Privacy Policy', `
+    res.type('text/html; charset=utf-8').send(
+      renderInfoPage(
+        req,
+        '/privacy-policy',
+        'Privacy Policy',
+        'Privacy Policy for Currency Counter covering local storage, Google Analytics, and Google AdSense disclosures.',
+        `
       <h1>Privacy Policy</h1>
       <p>Currency Counter respects your privacy. Your denomination counts, custom notes, and saved cash tallies are stored locally on your device in your browser's local storage.</p>
       <h2>Analytics &amp; Advertising</h2>
       <p>When you are online, this application uses Google Analytics and Google AdSense (Publisher ID: pub-4754025584591104) to measure aggregate usage and display advertisements. Third-party vendors, including Google, use cookies or device identifiers to serve ads based on prior visits. You may manage personalized ad settings through Google Ad Settings.</p>
       <h2>Feedback Submissions</h2>
       <p>Optional feedback submitted through the in-app Feedback form is processed solely to review suggestions and improve the application.</p>
-    `));
+    `
+      )
+    );
   });
 
   app.get('/terms', (req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'public, max-age=3600');
-    res.type('text/html; charset=utf-8').send(renderInfoPage('Terms of Use', `
+    res.type('text/html; charset=utf-8').send(
+      renderInfoPage(
+        req,
+        '/terms',
+        'Terms of Use',
+        'Terms of Use for Currency Counter cash denomination tally counter and financial calculators.',
+        `
       <h1>Terms of Use</h1>
       <p>Currency Counter is provided as an informational cash tallying and financial calculation tool. While calculations and denomination lists are carefully maintained, users are responsible for verifying final cash totals, exchange rates, and financial figures before completing transactions.</p>
       <h2>Currency Authority Links</h2>
       <p>Reference links to central banks and currency authorities are provided strictly for user convenience to verify banknote security features and legal tender status.</p>
-    `));
+    `
+      )
+    );
   });
 
   // Internal masked vault resolver: dynamically decodes recipient endpoint at runtime in ephemeral memory.
