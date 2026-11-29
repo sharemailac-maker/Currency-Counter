@@ -18,6 +18,13 @@ export const GiftFooter: React.FC<GiftFooterProps> = ({ className = '' }) => {
       <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-2 max-w-sm">
         Designed and created for fast, accurate offline cash denomination counting and teller reconciliation worldwide.
       </p>
+      <div className="mt-2 flex items-center justify-center gap-3 text-[11px] text-stone-500 dark:text-stone-400">
+        <a href="/about" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">About</a>
+        <span>•</span>
+        <a href="/privacy-policy" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Privacy Policy</a>
+        <span>•</span>
+        <a href="/terms" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Terms</a>
+      </div>
     </div>
   );
 };

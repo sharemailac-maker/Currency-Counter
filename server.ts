@@ -156,13 +156,13 @@ async function startServer() {
     res.setHeader(
       'Content-Security-Policy',
       "default-src 'self'; " +
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://tagmanager.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://fundingchoicesmessages.google.com; " +
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com https://*.googletagmanager.com https://tagmanager.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.google.com https://*.google.co.in https://*.google.co.uk https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://fundingchoicesmessages.google.com; " +
       "worker-src 'self' blob:; " +
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.googletagmanager.com https://tagmanager.google.com https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.gstatic.com; " +
       "font-src 'self' data: https://fonts.gstatic.com https://*.gstatic.com; " +
-      "img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.analytics.google.com https://analytics.google.com https://stats.g.doubleclick.net https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://fundingchoicesmessages.google.com; " +
-      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.g.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.gstatic.com; " +
-      "frame-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; " +
+      "img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.analytics.google.com https://analytics.google.com https://stats.g.doubleclick.net https://*.g.doubleclick.net https://*.google.com https://*.google.co.in https://*.google.co.uk https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://fundingchoicesmessages.google.com; " +
+      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.g.doubleclick.net https://*.google.com https://*.google.co.in https://*.google.co.uk https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.gstatic.com; " +
+      "frame-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.google.co.in https://*.google.co.uk https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; " +
       "frame-ancestors 'self' https://ai.studio https://*.google.com https://*.googleusercontent.com https://*.run.app https://*.googlesyndication.com https://*.doubleclick.net; " +
       "object-src 'none'; " +
       "base-uri 'self'; " +
@@ -379,8 +379,87 @@ async function startServer() {
     res.type('application/xml; charset=utf-8');
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Cache-Control', 'public, max-age=3600');
-    const origin = getSafeRequestOrigin(req) || 'https://ais-pre-broydzy55ng6nw3ttam55a-146603361802.asia-southeast1.run.app';
-    res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n  <url>\n    <loc>${origin}/</loc>\n    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n    <image:image>\n      <image:loc>${origin}/app-icon.png</image:loc>\n      <image:title>Currency Counter - Cash Denomination Counter &amp; Financial Calculators</image:title>\n      <image:caption>Cash denomination tally counter, currency converter, and financial calculators for 47+ countries.</image:caption>\n    </image:image>\n  </url>\n</urlset>\n`);
+    const origin = getSafeRequestOrigin(req) || 'https://currency-counter.ai.studio';
+    const today = new Date().toISOString().split('T')[0];
+    res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n  <url>\n    <loc>${origin}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n    <image:image>\n      <image:loc>${origin}/app-icon.png</image:loc>\n      <image:title>Currency Counter - Cash Denomination Counter &amp; Financial Calculators</image:title>\n      <image:caption>Cash denomination tally counter, currency converter, and financial calculators for 47+ countries.</image:caption>\n    </image:image>\n  </url>\n  <url><loc>${origin}/about</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n  <url><loc>${origin}/privacy-policy</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n  <url><loc>${origin}/terms</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n</urlset>\n`);
+  });
+
+  function renderInfoPage(title: string, bodyHtml: string): string {
+    return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${title} | Currency Counter</title>
+  <meta name="google-adsense-account" content="ca-pub-4754025584591104" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4754025584591104" crossorigin="anonymous"></script>
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/png" href="/app-icon.png" />
+  <style>
+    body{margin:0;background:#0c0a09;color:#e7e5e4;font-family:system-ui,-apple-system,sans-serif;line-height:1.65;}
+    .wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px;}
+    a{color:#34d399;text-decoration:none;} a:hover{text-decoration:underline;}
+    h1{color:#34d399;font-size:26px;margin:16px 0 12px;}
+    h2{color:#f5f5f4;font-size:18px;margin:24px 0 8px;}
+    nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;padding-bottom:16px;border-bottom:1px solid #292524;}
+    footer{margin-top:40px;padding-top:16px;border-top:1px solid #292524;font-size:13px;color:#a8a29e;display:flex;gap:16px;flex-wrap:wrap;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/"><strong>Currency Counter App</strong></a>
+      <a href="/about">About</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms of Use</a>
+    </nav>
+    <main>${bodyHtml}</main>
+    <footer>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms of Use</a>
+    </footer>
+  </div>
+</body>
+</html>`;
+  }
+
+  app.get('/about', (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.type('text/html; charset=utf-8').send(renderInfoPage('About', `
+      <h1>About Currency Counter</h1>
+      <p>Currency Counter is a fast, offline-first cash denomination tally counter, multi-currency converter, and financial calculator utility supporting 47+ countries worldwide.</p>
+      <h2>Key Features</h2>
+      <ul>
+        <li><strong>Banknote &amp; Coin Counting:</strong> Tally legal in-circulation notes and coins across 47+ global currencies (INR, USD, EUR, GBP, AED, SAR, CAD, AUD, JPY, and more) with amount-in-words output and printable deposit slips.</li>
+        <li><strong>Multi-Currency Converter:</strong> Compare conversion rates across supported currencies with fee options and offline reference rates.</li>
+        <li><strong>Financial Calculators:</strong> Built-in Fixed Deposit (FD), SIP, Recurring Deposit (RD), and Loan EMI calculators.</li>
+        <li><strong>Offline Ready:</strong> Core counting and history features run directly in your browser without requiring an active internet connection.</li>
+      </ul>
+    `));
+  });
+
+  app.get('/privacy-policy', (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.type('text/html; charset=utf-8').send(renderInfoPage('Privacy Policy', `
+      <h1>Privacy Policy</h1>
+      <p>Currency Counter respects your privacy. Your denomination counts, custom notes, and saved cash tallies are stored locally on your device in your browser's local storage.</p>
+      <h2>Analytics &amp; Advertising</h2>
+      <p>When you are online, this application uses Google Analytics and Google AdSense (Publisher ID: pub-4754025584591104) to measure aggregate usage and display advertisements. Third-party vendors, including Google, use cookies or device identifiers to serve ads based on prior visits. You may manage personalized ad settings through Google Ad Settings.</p>
+      <h2>Feedback Submissions</h2>
+      <p>Optional feedback submitted through the in-app Feedback form is processed solely to review suggestions and improve the application.</p>
+    `));
+  });
+
+  app.get('/terms', (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.type('text/html; charset=utf-8').send(renderInfoPage('Terms of Use', `
+      <h1>Terms of Use</h1>
+      <p>Currency Counter is provided as an informational cash tallying and financial calculation tool. While calculations and denomination lists are carefully maintained, users are responsible for verifying final cash totals, exchange rates, and financial figures before completing transactions.</p>
+      <h2>Currency Authority Links</h2>
+      <p>Reference links to central banks and currency authorities are provided strictly for user convenience to verify banknote security features and legal tender status.</p>
+    `));
   });
 
   // Internal masked vault resolver: dynamically decodes recipient endpoint at runtime in ephemeral memory.

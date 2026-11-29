@@ -878,6 +878,14 @@ export const EarthGlobeLanding: React.FC<EarthGlobeLandingProps> = ({
             <span>Select from list</span>
           </button>
 
+          <div className="interactive-control hidden sm:flex items-center gap-2.5 text-[10px] text-stone-400/80">
+            <a href="/about" className="hover:text-emerald-300 transition">About</a>
+            <span>•</span>
+            <a href="/privacy-policy" className="hover:text-emerald-300 transition">Privacy</a>
+            <span>•</span>
+            <a href="/terms" className="hover:text-emerald-300 transition">Terms</a>
+          </div>
+
           {hasExistingCounts && onResumeCalculator && (
             <button
               id="btn-resume-cash-counter"
